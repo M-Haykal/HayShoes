@@ -16,7 +16,7 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        return view('livewire.pages.auth.login');
+        return view('auth.login');
     }
 
     /**

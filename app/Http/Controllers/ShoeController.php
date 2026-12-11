@@ -135,7 +135,7 @@ class ShoeController extends Controller
 
         $relatedShoes = $catalog->where('slug', '!=', $slug)->take(3)->values()->all();
 
-        return view('user.shoes.show', [
+        return view('livewire.user.shoes.show', [
             'shoe' => $shoe,
             'relatedShoes' => $relatedShoes,
         ]);

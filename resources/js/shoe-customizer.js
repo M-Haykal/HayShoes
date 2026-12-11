@@ -86,10 +86,10 @@ function initShoe3D(initialColors) {
         metalness: 0.02,
     });
 
-    // Keep the procedural shoe available as a safe fallback while the sample GLB loads.
+    // Use the procedural model as the primary customizer asset. Each group uses
+    // its own material, so color changes remain independent and predictable.
     shoeGroup = buildSneakerModel(partMaterials);
     scene.add(shoeGroup);
-    loadSampleShoe(initialColors);
 
     window.addEventListener('resize', () => {
         if (!container || !renderer || !camera) return;

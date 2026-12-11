@@ -20,7 +20,16 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $fillable = [
         'name',
         'email',
-        'password' 
+        'password',
+        'username',
+        'phone',
+        'photo_path',
+        'address',
+        'city',
+        'province',
+        'postal_code',
+        'latitude',
+        'longitude',
     ];
 
     protected $hidden = [

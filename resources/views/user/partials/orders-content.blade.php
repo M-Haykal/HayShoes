@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-[1024px] space-y-8 px-5 py-20">
+<div class="mx-auto w-full max-w-[1024px] space-y-8 px-5 py-10 sm:py-14">
     <div>
         <h1 class="text-[28px] font-semibold tracking-tight text-[#1d1d1f]">Your Orders</h1>
         <p class="mt-1 text-[15px] text-[#6e6e73]">Track, return, or review your recent HayShoes purchases.</p>

@@ -20,7 +20,7 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('livewire.pages.auth.register');
+        return view('auth.register');
     }
 
     /**

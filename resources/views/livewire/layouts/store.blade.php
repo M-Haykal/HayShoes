@@ -51,10 +51,11 @@
                             <button type="button"
                                 class="inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-2 text-[#1d1d1f]/80 transition-colors hover:bg-[#f5f5f7] hover:text-[#1d1d1f]"
                                 aria-haspopup="true">
-                                <span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium text-white"
-                                    style="background-color: {{ $avatarColor }}" aria-hidden="true">
-                                    {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}
-                                </span>
+                                @if (auth()->user()->photo_path)
+                                    <img src="{{ asset('storage/' . auth()->user()->photo_path) }}" class="h-8 w-8 rounded-full object-cover" alt="Foto profil">
+                                @else
+                                    <span class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium text-white" style="background-color: {{ $avatarColor }}" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}</span>
+                                @endif
                                 <span class="max-w-[8rem] truncate">{{ auth()->user()->name }}</span>
                                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path fill-rule="evenodd"
@@ -103,13 +104,12 @@
         {{ $slot }}
     </main>
 
-    <!-- Minimalist Footer -->
-    <footer class="border-t border-[#d2d2d7]/60 bg-[#f5f5f7] py-6 px-5">
-        <div
-            class="max-w-[1024px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[12px] text-[#6e6e73]">
-            <p>Copyright &copy; {{ date('Y') }} {{ config('app.name', 'HayShoes') }}. All rights reserved.</p>
-            <p class="text-[#86868b]">Designed for effortless shopping.</p>
+    <footer class="border-t border-[#d2d2d7]/60 bg-[#f5f5f7] px-5 py-10">
+        <div class="mx-auto grid max-w-[1024px] gap-8 sm:grid-cols-2">
+            <div><p class="text-sm font-semibold text-[#1d1d1f]">Pembayaran aman dan mudah</p><p class="mt-2 max-w-md text-xs leading-relaxed text-[#6e6e73]">Pilihan pembayaran yang tersedia akan ditampilkan saat checkout. Pastikan detail dan status pembayaran pada halaman pesanan sebelum menyelesaikan transaksi.</p></div>
+            <div><p class="text-sm font-semibold text-[#1d1d1f]">Metode pembayaran</p><div class="mt-3 flex flex-wrap gap-2 text-[11px] font-medium text-[#4b4b50]"><span class="rounded-lg border border-[#d2d2d7] bg-white px-3 py-2">Virtual Account</span><span class="rounded-lg border border-[#d2d2d7] bg-white px-3 py-2">E-Wallet</span><span class="rounded-lg border border-[#d2d2d7] bg-white px-3 py-2">Kartu debit/kredit</span><span class="rounded-lg border border-[#d2d2d7] bg-white px-3 py-2">QRIS</span></div><p class="mt-2 text-[11px] text-[#86868b]">Ketersediaan metode mengikuti opsi checkout.</p></div>
         </div>
+        <div class="mx-auto mt-8 flex max-w-[1024px] flex-col justify-between gap-2 border-t border-[#d2d2d7]/60 pt-5 text-[11px] text-[#6e6e73] sm:flex-row"><p>Copyright &copy; {{ date('Y') }} {{ config('app.name', 'HayShoes') }}. All rights reserved.</p><p>Designed for effortless shopping.</p></div>
     </footer>
 
     @livewireScripts

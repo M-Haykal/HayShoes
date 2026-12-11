@@ -1,4 +1,4 @@
-@extends('user.layouts.app')
+@extends('livewire.layouts.user')
 
 @section('title', 'My Account')
 

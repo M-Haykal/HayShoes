@@ -1,4 +1,4 @@
-@extends('admin.layouts.app')
+@extends('livewire.layouts.admin')
 
 @section('title', 'Overview')
 @section('header', 'Admin Overview')
