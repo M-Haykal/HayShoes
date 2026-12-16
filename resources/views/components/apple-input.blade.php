@@ -7,8 +7,8 @@
 ])
 
 @php
-    $inputClasses = 'peer w-full rounded-xl border bg-white px-4 pt-6 pb-2 text-[16px] leading-tight text-[#1d1d1f] placeholder-transparent transition-all duration-150 focus:outline-none focus:ring-4 ' .
-        ($hasToggle ? 'pr-12 ' : '') .
+    $inputClasses = 'peer w-full rounded-xl border bg-white px-3.5 pt-5 pb-1.5 text-[14px] leading-tight text-[#1d1d1f] placeholder-transparent transition-all duration-150 focus:outline-none focus:ring-4 ' .
+        ($hasToggle ? 'pr-11 ' : '') .
         ($hasError
             ? 'border-[#ff3b30] bg-[#fff2f4]/40 focus:border-[#ff3b30] focus:ring-[#ff3b30]/15'
             : 'border-[#d2d2d7] hover:border-[#86868b] focus:border-[#1d1d1f] focus:ring-[#1d1d1f]/15');
@@ -28,7 +28,7 @@
 
     <label
         for="{{ $id }}"
-        class="pointer-events-none absolute left-4 top-2 text-[11px] font-medium text-[#6e6e73] transition-all duration-150 peer-placeholder-shown:top-4 peer-placeholder-shown:text-[16px] peer-placeholder-shown:font-normal peer-placeholder-shown:text-[#86868b] peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-medium peer-focus:text-[#1d1d1f]"
+        class="pointer-events-none absolute left-3.5 top-1.5 text-[10px] font-medium text-[#6e6e73] transition-all duration-150 peer-placeholder-shown:top-3 peer-placeholder-shown:text-[14px] peer-placeholder-shown:font-normal peer-placeholder-shown:text-[#86868b] peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:font-medium peer-focus:text-[#1d1d1f]"
     >
         {{ $label }}
     </label>

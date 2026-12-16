@@ -3,22 +3,22 @@
     <section id="featured" class="bg-[#fbfbfd] border-b border-[#d2d2d7]/40 pt-16 pb-20 px-5 text-center">
         <div class="max-w-[820px] mx-auto">
             <span class="inline-block text-[12px] font-semibold uppercase tracking-widest text-[#bf4800]">
-                New Season
+                {{ __('New Season') }}
             </span>
             <h1 class="mt-3 text-[40px] sm:text-[56px] font-semibold tracking-tight text-[#1d1d1f] leading-[1.08]">
                 HayShoes Air Pro.
             </h1>
             <p class="mt-4 text-[19px] sm:text-[22px] text-[#6e6e73] font-normal leading-snug max-w-[600px] mx-auto">
-                Featherlight cushioning. Sculpted silhouette. Engineered for every stride you take.
+                {{ __('Featherlight cushioning. Sculpted silhouette. Engineered for every stride you take.') }}
             </p>
             <div class="mt-7 flex items-center justify-center gap-5">
                 <a href="#collection"
                     class="rounded-full bg-[#1d1d1f] px-6 py-2.5 text-[15px] font-medium text-white hover:bg-[#000000] transition-colors">
-                    Shop Collection
+                    {{ __('Shop Collection') }}
                 </a>
                 <a href="{{ route('shoes.show', 'hayshoes-air-pro') }}"
                     class="text-[15px] font-medium text-[#1d1d1f] hover:underline">
-                    Customize in 3D &rsaquo;
+                    {{ __('Customize in 3D') }} &rsaquo;
                 </a>
             </div>
 
@@ -40,7 +40,7 @@
                     </svg>
                 </div>
                 <p class="mt-4 text-[13px] font-medium text-[#6e6e73]">
-                    Starting at Rp 1.899.000 &bull; Available in 4 signature finishes
+                    {{ __('Starting at Rp 1.899.000') }} &bull; {{ __('Available in 4 signature finishes') }}
                 </p>
             </div>
         </div>
@@ -55,10 +55,10 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
             <div>
                 <h2 class="text-[32px] sm:text-[40px] font-semibold tracking-tight text-[#1d1d1f] leading-tight">
-                    The Collection.
+                    {{ __('The Collection.') }}
                 </h2>
                 <p class="mt-2 text-[17px] text-[#6e6e73]">
-                    Take a closer look at every pair in the lineup.
+                    {{ __('Take a closer look at every pair in the lineup.') }}
                 </p>
             </div>
 
@@ -69,7 +69,7 @@
                         :class="activeCategory === '{{ $category }}' ? 'bg-white text-[#1d1d1f] shadow-sm' :
                             'text-[#6e6e73] hover:text-[#1d1d1f]'"
                         class="px-4 py-1.5 rounded-full text-[13px] font-medium transition-all">
-                        {{ $category }}
+                        {{ __($category) }}
                     </button>
                 @endforeach
             </div>
@@ -134,7 +134,7 @@
                             </span>
                             <a href="{{ route('shoes.show', $shoe['slug']) }}"
                                 class="rounded-full bg-[#1d1d1f] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#000000] transition-colors">
-                                Customize 3D
+                                {{ __('Customize 3D') }}
                             </a>
                         </div>
                     </div>
@@ -154,9 +154,9 @@
                             d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
                     </svg>
                 </div>
-                <h3 class="text-[18px] font-semibold text-[#1d1d1f]">Free Express Delivery</h3>
+                <h3 class="text-[18px] font-semibold text-[#1d1d1f]">{{ __('Free Express Delivery') }}</h3>
                 <p class="mt-2 text-[14px] text-[#6e6e73] leading-relaxed">
-                    Fast, tracked shipping straight to your door on every HayShoes order.
+                    {{ __('Fast, tracked shipping straight to your door on every HayShoes order.') }}
                 </p>
             </div>
 
@@ -168,9 +168,9 @@
                             d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
                     </svg>
                 </div>
-                <h3 class="text-[18px] font-semibold text-[#1d1d1f]">100% Authentic</h3>
+                <h3 class="text-[18px] font-semibold text-[#1d1d1f]">{{ __('100% Authentic') }}</h3>
                 <p class="mt-2 text-[14px] text-[#6e6e73] leading-relaxed">
-                    Every pair is crafted and verified directly by HayShoes quality control.
+                    {{ __('Every pair is crafted and verified directly by HayShoes quality control.') }}
                 </p>
             </div>
 
@@ -183,9 +183,9 @@
                             d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
                     </svg>
                 </div>
-                <h3 class="text-[18px] font-semibold text-[#1d1d1f]">30-Day Easy Returns</h3>
+                <h3 class="text-[18px] font-semibold text-[#1d1d1f]">{{ __('30-Day Easy Returns') }}</h3>
                 <p class="mt-2 text-[14px] text-[#6e6e73] leading-relaxed">
-                    Wrong size? Exchange or return effortlessly within 30 days of delivery.
+                    {{ __('Wrong size? Exchange or return effortlessly within 30 days of delivery.') }}
                 </p>
             </div>
         </div>

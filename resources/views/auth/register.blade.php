@@ -1,14 +1,14 @@
 <x-guest-layout>
-    <div class="text-center mb-8">
-        <h1 class="text-[28px] sm:text-[32px] font-semibold tracking-tight text-[#1d1d1f] leading-tight">
+    <div class="text-center mb-5">
+        <h1 class="text-[24px] sm:text-[28px] font-semibold tracking-tight text-[#1d1d1f] leading-tight">
             Create Your Account
         </h1>
-        <p class="mt-2 text-[15px] text-[#6e6e73]">
+        <p class="mt-1.5 text-[14px] text-[#6e6e73]">
             One {{ config('app.name', 'HayShoes') }} account for everything in the store.
         </p>
     </div>
 
-    <form method="POST" action="{{ route('register') }}" class="space-y-4">
+    <form method="POST" action="{{ route('register') }}" class="space-y-3">
         @csrf
 
         <!-- Name -->
@@ -72,23 +72,23 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-1.5 text-[13px] text-[#ff3b30]" />
         </div>
 
-        <p class="text-[12px] leading-relaxed text-[#6e6e73] text-center pt-1">
+        <p class="text-[11px] leading-relaxed text-[#6e6e73] text-center pt-0.5">
             Your {{ config('app.name', 'HayShoes') }} account information is used to sign you in securely and manage your orders.
         </p>
 
         <!-- Submit Button -->
-        <div class="pt-1">
+        <div class="pt-0.5">
             <button
                 type="submit"
-                class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#1d1d1f] px-5 py-3.5 text-[16px] font-medium text-white shadow-sm hover:bg-[#000000] active:scale-[0.99] focus:outline-none focus:ring-4 focus:ring-[#1d1d1f]/25 transition-all duration-150"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#1d1d1f] px-5 py-3 text-[15px] font-medium text-white shadow-sm hover:bg-[#000000] active:scale-[0.99] focus:outline-none focus:ring-4 focus:ring-[#1d1d1f]/25 transition-all duration-150"
             >
                 {{ __('Create Account') }}
             </button>
         </div>
     </form>
 
-    <div class="mt-8 pt-6 border-t border-[#d2d2d7]/60 text-center">
-        <p class="text-[14px] text-[#6e6e73]">
+    <div class="mt-5 pt-4 border-t border-[#d2d2d7]/60 text-center">
+        <p class="text-[13px] text-[#6e6e73]">
             {{ __('Already registered?') }}
             <a href="{{ route('login') }}" wire:navigate class="text-[#1d1d1f] hover:underline font-medium">
                 Sign in &rarr;

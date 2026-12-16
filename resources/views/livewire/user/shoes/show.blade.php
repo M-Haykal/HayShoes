@@ -150,35 +150,30 @@
                     </div>
                 </div>
 
-                <!-- Order / Save CTA -->
+                <!-- Order / Add to Cart CTA -->
                 <div class="pt-2 space-y-3">
-                    <button type="button" @click="orderConfirmed = true"
-                        class="w-full rounded-xl bg-[#1d1d1f] px-6 py-4 text-[16px] font-medium text-white hover:bg-[#000000] active:scale-[0.99] transition-all shadow-sm">
-                        Order Custom Pair &mdash; {{ $shoe['price'] }}
-                    </button>
-
-                    <div x-show="orderConfirmed" x-transition
-                        class="rounded-2xl bg-[#f5f5f7] border border-[#1d1d1f]/20 p-4 text-[13px] text-[#1d1d1f]">
-                        <p class="font-semibold">Custom design siap dipesan!</p>
-                        <p class="mt-1 text-[#6e6e73]">
-                            {{ $shoe['name'] }} (Size <span class="font-medium text-[#1d1d1f]"
-                                x-text="selectedSize"></span>) &bull;
-                            Badan <span class="font-mono" x-text="colors.body"></span>,
-                            Lidah <span class="font-mono" x-text="colors.tongue"></span>,
-                            Sol <span class="font-mono" x-text="colors.sole"></span>,
-                            Tali <span class="font-mono" x-text="colors.laces"></span>.
-                        </p>
-                        @guest
-                            <a href="{{ route('login') }}" class="mt-2 inline-block font-medium text-[#1d1d1f] underline">
-                                Sign in untuk melanjutkan checkout &rarr;
-                            </a>
-                        @else
-                            <a href="{{ route('user.orders.index') }}"
-                                class="mt-2 inline-block font-medium text-[#1d1d1f] underline">
-                                Lihat halaman pesanan &rarr;
-                            </a>
-                        @endguest
-                    </div>
+                    @auth
+                        <form method="POST" action="{{ route('user.cart.store') }}">
+                            @csrf
+                            <input type="hidden" name="slug" value="{{ $shoe['slug'] }}">
+                            <input type="hidden" name="name" value="{{ $shoe['name'] }}">
+                            <input type="hidden" name="price" value="{{ $shoe['price'] }}">
+                            <input type="hidden" name="size" :value="selectedSize">
+                            <input type="hidden" name="body" :value="colors.body">
+                            <input type="hidden" name="tongue" :value="colors.tongue">
+                            <input type="hidden" name="sole" :value="colors.sole">
+                            <input type="hidden" name="laces" :value="colors.laces">
+                            <button type="submit"
+                                class="w-full rounded-xl bg-[#1d1d1f] px-6 py-4 text-[16px] font-medium text-white hover:bg-[#000000] active:scale-[0.99] transition-all shadow-sm">
+                                {{ __('Add to Cart') }} &mdash; {{ $shoe['price'] }}
+                            </button>
+                        </form>
+                    @else
+                        <a href="{{ route('login') }}"
+                            class="block text-center w-full rounded-xl bg-[#1d1d1f] px-6 py-4 text-[16px] font-medium text-white hover:bg-[#000000] active:scale-[0.99] transition-all shadow-sm">
+                            {{ __('Sign In') }} &mdash; {{ $shoe['price'] }}
+                        </a>
+                    @endauth
                 </div>
             </div>
         </div>

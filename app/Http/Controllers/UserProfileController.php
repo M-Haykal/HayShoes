@@ -19,8 +19,10 @@ class UserProfileController extends Controller
             'email' => ['required', 'email', 'lowercase', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'phone' => ['nullable', 'string', 'max:30'],
             'address' => ['nullable', 'string', 'max:2000'],
-            'city' => ['nullable', 'string', 'max:120'],
             'province' => ['nullable', 'string', 'max:120'],
+            'city' => ['nullable', 'string', 'max:120'],
+            'district' => ['nullable', 'string', 'max:120'],
+            'village' => ['nullable', 'string', 'max:120'],
             'postal_code' => ['nullable', 'string', 'max:20'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
@@ -33,7 +35,7 @@ class UserProfileController extends Controller
             $user->email_verified_at = null;
         }
 
-        foreach (['name', 'username', 'email', 'phone', 'address', 'city', 'province', 'postal_code', 'latitude', 'longitude'] as $field) {
+        foreach (['name', 'username', 'email', 'phone', 'address', 'province', 'city', 'district', 'village', 'postal_code', 'latitude', 'longitude'] as $field) {
             $user->{$field} = $validated[$field] ?? null;
         }
 
