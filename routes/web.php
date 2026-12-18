@@ -36,9 +36,15 @@ Route::prefix('user')->name('user.')->middleware(['auth', 'verified'])->group(fu
     Route::delete('cart/{index}', [CartController::class, 'destroy'])->name('cart.destroy');
 });
 
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'role:admin'])->group(function () {
-    Route::view('dashboard', 'livewire.admin.dashboard-page')->name('dashboard');
-    Route::view('products', 'livewire.admin.products-page')->name('products.index');
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'role:admin,warehouse,production,customer_service,marketing'])->group(function () {
+    Route::view('dashboard', 'livewire.admin.dashboard.page')->name('dashboard');
+    Route::view('products', 'livewire.admin.products.page')->middleware('permission:manage_products')->name('products.index');
+    Route::view('inventory', 'livewire.admin.inventory.page')->middleware('permission:manage_inventory')->name('inventory');
+    Route::view('production', 'livewire.admin.production.page')->middleware('permission:manage_production')->name('production');
+    Route::view('orders', 'livewire.admin.orders.page')->middleware('permission:manage_customer_orders')->name('orders');
+    Route::view('customers', 'livewire.admin.customers.page')->middleware('permission:view_all_customers')->name('customers');
+    Route::view('promotions', 'livewire.admin.promotions.page')->middleware('permission:manage_promo_banners')->name('promotions');
+    Route::view('staff', 'livewire.admin.staff.page')->middleware('permission:manage_staff_roles')->name('staff');
 });
 
 Route::view('profile', 'livewire.user.profile-page')

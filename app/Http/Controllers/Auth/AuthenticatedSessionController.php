@@ -34,8 +34,12 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('verification.notice');
         }
 
-        if ($user->hasRole('admin')) {
-            return redirect()->intended(route('admin.dashboard'));
+        if ($user->hasAnyRole(['admin', 'warehouse', 'production', 'customer_service', 'marketing'])) {
+            // Staff always start in the operations workspace, even if a customer
+            // page was stored as the previous intended URL in the session.
+            $request->session()->forget('url.intended');
+
+            return redirect()->route('admin.dashboard');
         }
 
         return redirect()->intended(route('home'));

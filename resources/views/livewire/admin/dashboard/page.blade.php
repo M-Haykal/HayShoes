@@ -1,8 +1,8 @@
 @extends('livewire.layouts.admin')
 
 @section('title', 'Overview')
-@section('header', 'Admin Overview')
+@section('header', 'Operations Dashboard')
 
 @section('content')
-    <livewire:admin.dashboard />
+    <livewire:admin.dashboard.index />
 @endsection

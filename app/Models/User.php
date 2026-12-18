@@ -53,6 +53,13 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->roles()->whereIn('name', $roles)->exists();
     }
 
+    public function hasPermission(string $permission): bool
+    {
+        if ($this->hasRole('admin')) return true;
+
+        return $this->roles()->whereHas('permissions', fn ($query) => $query->where('name', $permission))->exists();
+    }
+
     /**
      * Get the attributes that should be cast.
      *

@@ -4,5 +4,5 @@
 @section('header', 'Shoe Catalog Management')
 
 @section('content')
-    <livewire:admin.products />
+    <livewire:admin.products.index />
 @endsection
