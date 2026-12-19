@@ -47,9 +47,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'role:ad
     Route::view('staff', 'livewire.admin.staff.page')->middleware('permission:manage_staff_roles')->name('staff');
 });
 
-Route::view('profile', 'livewire.user.profile-page')
-    ->middleware(['auth'])
-    ->name('profile');
+Route::get('profile', function () {
+    $isStaff = auth()->user()->hasAnyRole(['admin', 'warehouse', 'production', 'customer_service', 'marketing']);
+
+    return view($isStaff ? 'livewire.admin.staff.profile' : 'livewire.user.profile-page');
+})->middleware(['auth'])->name('profile');
 Route::put('profile', [UserProfileController::class, 'update'])->middleware(['auth', 'verified'])->name('profile.update');
 
 require __DIR__.'/auth.php';
