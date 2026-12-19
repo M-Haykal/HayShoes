@@ -23,6 +23,13 @@ class EmailVerificationController extends Controller
     public function verify(EmailVerificationRequest $request): RedirectResponse
     {
         if (! $request->user()->hasVerifiedEmail() && $request->user()->markEmailAsVerified()) event(new Verified($request->user()));
+
+        if ($request->user()->hasAnyRole(['admin', 'warehouse', 'production', 'customer_service', 'marketing'])) {
+            $request->session()->forget('url.intended');
+
+            return redirect()->route('admin.dashboard');
+        }
+
         return redirect()->intended(route('home').'?verified=1');
     }
 }

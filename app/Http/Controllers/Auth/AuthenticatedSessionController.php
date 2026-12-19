@@ -31,6 +31,8 @@ class AuthenticatedSessionController extends Controller
         $user = Auth::user();
 
         if (! $user->hasVerifiedEmail()) {
+            $request->session()->forget('url.intended');
+
             return redirect()->route('verification.notice');
         }
 
